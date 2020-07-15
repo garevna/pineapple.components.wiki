@@ -107,13 +107,11 @@ const actions = {
     const { mainNavButtons, mainNavSectors, browserTabTitle, emailSubject, emailText, ...rest } = content
     for (const prop in rest) {
       if (Object.keys(rest[prop]).length === 0) continue
-      else {
-        commit('SET_PROPERTY', {
-          object: state,
-          propertyName: prop,
-          value: rest[prop]
-        }, { root: true })
-      }
+      commit('SET_PROPERTY', {
+        object: state,
+        propertyName: prop,
+        value: rest[prop]
+      }, { root: true })
     }
     commit('UPDATE_NAV_BUTTONS', { mainNavButtons, mainNavSectors })
     commit('UPDATE_EMAIL_SUBJECT', emailSubject, { root: true })
