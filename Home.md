@@ -24,7 +24,14 @@ new Vue({
 
 ###### script section only
 ###### You should add template and styles
+
 ```
+import { mapState, mapActions } from 'vuex'
+
+import 'pineapple-styles'
+
+/* ... (import global and local components) */
+
 export default {
   name: 'App',
   components: {
@@ -58,7 +65,7 @@ export default {
   },
   beforeMount () {
     this.getGeneralInfo()
-    this.getPageContent(3)
+    this.getPageContent(3)  /* here may be the number of existing resource, not only 3 */
       .then((response) => {
         document.title = response
         this.ready = true
