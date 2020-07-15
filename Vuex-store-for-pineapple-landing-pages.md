@@ -106,9 +106,8 @@ const actions = {
     const content = await (await fetch(`${getters.contentEndpoint}/${route}`)).json()
     const { mainNavButtons, mainNavSectors, browserTabTitle, emailSubject, emailText, ...rest } = content
     for (const prop in rest) {
-      if (Object.keys(rest[prop]).length === 0) console.log(prop, 'empty!')
+      if (Object.keys(rest[prop]).length === 0) continue
       else {
-        console.log(prop, rest[prop])
         commit('SET_PROPERTY', {
           object: state,
           propertyName: prop,
